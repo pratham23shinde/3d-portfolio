@@ -1,0 +1,19 @@
+{
+  "name": "3d-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Prathamesh Shinde's portfolio: a one-page site with an animated 3D presenter (Mixamo Joe) who climbs, sits on and falls off the page.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "pack-clips": "node scripts/pack-clips.mjs"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2"
+  }
+}

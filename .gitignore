@@ -1,0 +1,5 @@
+node_modules/
+dist/
+# Source models: large, and not needed to build the site (see README)
+model-source/
+.DS_Store
