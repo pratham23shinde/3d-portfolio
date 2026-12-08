@@ -230,7 +230,7 @@ function playAction(name, fade = 0.45) {
   currentAction = action;
 }
 
-const PRESENTER = "/models/presenter/";
+const PRESENTER = import.meta.env.BASE_URL + "models/presenter/";
 const ANIMATION_FILES = {
   idle: "idle.clip",
   walk: "walk.clip",
@@ -2567,7 +2567,7 @@ function renderWork() {
       <span class="card-top"><span class="tag"></span><span class="num">${String(i + 1).padStart(2, "0")}</span></span>
       <h3></h3>
       <p></p>
-      <span class="stack-icons">${(project.stack || []).map((n) => `<span class="ic" title="${n}"><img src="/icons/${n}.svg" alt="" width="20" height="20" loading="lazy" /></span>`).join("")}</span>
+      <span class="stack-icons">${(project.stack || []).map((n) => `<span class="ic" title="${n}"><img src="${import.meta.env.BASE_URL}icons/${n}.svg" alt="" width="20" height="20" loading="lazy" /></span>`).join("")}</span>
       ${project.url ? '<span class="go">Source on GitHub <span class="arrow" aria-hidden="true">→</span></span>' : ""}`;
     el.querySelector(".tag").textContent = project.tag;
     el.querySelector("h3").textContent = project.title;
