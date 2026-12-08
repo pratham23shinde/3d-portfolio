@@ -9,21 +9,21 @@ import { startMotion } from "./motion.js";
 const PROJECTS = [
   {
     title: "Order Event Platform",
-    subtitle: "Two Spring Boot services that agree on stock through Kafka, with Redis caching the catalogue.",
+    subtitle: "An event-driven order system: each order is saved as PENDING, published to Kafka, checked by an inventory service, and returned as CONFIRMED or REJECTED.",
     url: "https://github.com/pratham23shinde/order-event-platform",
     tag: "Kafka · Redis",
     stack: ["java", "spring", "kafka", "redis", "postgres"],
   },
   {
     title: "Patient Management System",
-    subtitle: "Patients, records, appointments and login as separate services behind a Spring Cloud Gateway.",
+    subtitle: "Appointment scheduling and health records with MySQL-backed REST APIs, role-based access through Auth0, and deployment on AWS with Docker.",
     url: "https://github.com/pratham23shinde/patient-management-system",
     tag: "Microservices",
     stack: ["spring", "angular", "mysql", "docker", "aws"],
   },
   {
     title: "Expense Splitter",
-    subtitle: "Splits group bills and finds the fewest payments to settle up. Money is kept in whole cents.",
+    subtitle: "Splits group bills with equal and exact splits, live balances and the fewest settlement payments. Integration tests run on a real PostgreSQL container.",
     url: "https://github.com/pratham23shinde/expense-splitter",
     tag: "Spring Boot",
     stack: ["spring", "react", "postgres", "docker"],
@@ -520,6 +520,7 @@ const NUDGE_LINES = {
   Top: "Back to the top, right here",
   About: "Want to know who I am? Click here",
   Projects: "The good stuff: my projects",
+  Tools: "The tools I use every day",
   Experience: "Where I've worked. Take a look",
   Contact: "Say hi. It's one click",
 };
@@ -1171,6 +1172,7 @@ function wander(now) {
 function updateNudge(dt, now) {
   if (!hero.nudge) {
     if (hero.intro || hero.tour || hero.phase !== "rest" || now - hero.lastActive < 10000 || now < hero.nudgeAgainAt) return;
+    if (!document.body.classList.contains("scrolled")) return; // the side bar is out of sight until you scroll
     const side = document.querySelector(".sidenav");
     if (!side || side.getBoundingClientRect().width === 0) return;
     hero.nudge = { phase: "go", count: 0, timer: 0 };
@@ -1188,7 +1190,7 @@ function updateNudge(dt, now) {
   n.timer += dt;
   if (n.timer < 3.2) return;
   n.timer = 0;
-  const links = [...document.querySelectorAll(".sidenav a")];
+  const links = [...document.querySelectorAll(".sidenav a")].filter((a) => a.offsetParent);
   if (n.count >= 3 || links.length === 0) {
     endNudge(now);
     return;
@@ -2355,8 +2357,8 @@ function updatePlay(now) {
 // Scrolling, a click, a tap or a key stops it at once.
 const TOUR = [
   { sel: "#about .statement", line: "This is how I work: correct under load, with tests behind it" },
-  { sel: "#platform .node", line: "Here's how an order flows through my event platform" },
   { sel: "#work-grid .card", line: "My projects. Each one links to its code" },
+  { sel: "#platform .node", line: "Inside the order platform: how one order moves through it" },
   { sel: "#skills .tile", line: "The tools I use every day" },
   { sel: "#experience .card", line: "Where I work now, on a dialysis care platform" },
   { sel: "#contact .btn", line: "Like what you see? This is how to reach me" },

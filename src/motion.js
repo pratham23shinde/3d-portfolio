@@ -94,7 +94,7 @@ function countUp() {
 
 // The nav link of the section on screen stays underlined.
 function activeNav() {
-  const links = [...document.querySelectorAll(".nav-links a, .sidenav a")];
+  const links = [...document.querySelectorAll(".sidenav a")];
   const byId = new Map();
   for (const a of links) {
     const id = a.getAttribute("href").slice(1);
@@ -117,6 +117,27 @@ function activeNav() {
   window.addEventListener("resize", update);
   window.addEventListener("load", update); // after the browser restores the scroll position
   update();
+  placeLinkFlight();
+  window.addEventListener("load", placeLinkFlight);
+  window.addEventListener("resize", placeLinkFlight);
+}
+
+// Each top link flies to its icon in the side bar: measure the offset to that icon.
+// Measured with the page at the top, when the links sit where they are drawn.
+function placeLinkFlight() {
+  const body = document.body;
+  const wasScrolled = body.classList.contains("scrolled");
+  body.classList.remove("scrolled");
+  const icons = [...document.querySelectorAll(".sidenav a")];
+  for (const link of document.querySelectorAll(".nav-links a")) {
+    const icon = icons.find((i) => i.getAttribute("href") === link.getAttribute("href"));
+    if (!icon) continue;
+    const from = link.getBoundingClientRect();
+    const to = icon.getBoundingClientRect();
+    link.style.setProperty("--fx", `${to.left + to.width / 2 - (from.left + from.width / 2)}px`);
+    link.style.setProperty("--fy", `${to.top + to.height / 2 - (from.top + from.height / 2)}px`);
+  }
+  if (wasScrolled) body.classList.add("scrolled");
 }
 
 // A soft light follows the pointer across a project card.
